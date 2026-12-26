@@ -20,8 +20,14 @@ const reverseButton = $('#reverseButton');
 
 $(document).ready(function () {
 
-    preloadCurrencyIcons();     // Preload currency icons
-    addFlagsOnlyOnFiat();       // Add divs for flags
+    preloadCurrencyIcons().then(function () {
+        if (inputSelectedCurrency) setCurrencySelectionIcon("countryFlagIn", inputSelectedCurrency);
+        if (outputSelectedCurrency) {
+            setCurrencySelectionIcon("countryFlagOut", outputSelectedCurrency);
+            setCurrencyIcon();
+        }
+    });
+    ensureCurrencyIconSlots();
 
     /**
      * Convert button click handler - initiates currency conversion
@@ -67,8 +73,8 @@ $(document).ready(function () {
         resetFields("val", ['#amount', '#result', '#rate', '#inputCurrency', '#outputCurrency'])
         resetFields("text", ['#rateCurrency', '#history', '#countryFlagIn', '#countryFlagOut'])
 
-        // Restore flag divs
-        addFlagsOnlyOnFiat();
+        // Restore currency icon slots
+        ensureCurrencyIconSlots();
 
     });
 
@@ -92,8 +98,8 @@ $(document).ready(function () {
 
         // Update UI elements
         setCurrencyIcon();
-        setFlagIcon("countryFlagIn", inputSelectedCurrency);
-        setFlagIcon("countryFlagOut", outputSelectedCurrency);
+        setCurrencySelectionIcon("countryFlagIn", inputSelectedCurrency);
+        setCurrencySelectionIcon("countryFlagOut", outputSelectedCurrency);
 
         // Build the API URL with new input currency
         API_URL = `${URL}${inputSelectedCurrency}`;
@@ -109,10 +115,8 @@ $(document).ready(function () {
         if (isCrypto) {
             $('#countriesSwitch').prop('checked', false);   // Moves code/country switch to code to prevent url build errors
             generateCurrencyOptions();
-            removeFlagsSpan();
-        } else {
-            addFlagsOnlyOnFiat();
         }
+        ensureCurrencyIconSlots();
     });
 
     /**
@@ -121,7 +125,7 @@ $(document).ready(function () {
     $('#countriesSwitch').change(function () {
         $('#currencySwitch').prop('checked', false)
         isCrypto = null;
-        addFlagsOnlyOnFiat()
+        ensureCurrencyIconSlots();
     })
 
     /**
@@ -148,8 +152,8 @@ $(document).ready(function () {
             API_URL = URL + inputSelectedCurrency;
         }
 
-        // Update the flag icon
-        setFlagIcon("countryFlagIn", inputSelectedCurrency);
+        // Update the currency icon
+        setCurrencySelectionIcon("countryFlagIn", inputSelectedCurrency);
     });
 
     /**
@@ -169,7 +173,7 @@ $(document).ready(function () {
         }
 
         // Update UI elements
-        setFlagIcon("countryFlagOut", outputSelectedCurrency);
+        setCurrencySelectionIcon("countryFlagOut", outputSelectedCurrency);
         setCurrencyIcon();
     });
 
@@ -251,38 +255,16 @@ $(document).ready(function () {
     }
 
 
-    function addFlagsOnlyOnFiat() {
-        if (!isCrypto) {
-
-            // Check if there are flags already being shown and removes them if true
-            removeFlagsSpan();
-
-            // Input flag
-            const inputFlag = document.createElement("span"); // Create a new span element
-            inputFlag.className = "input-group-text"; // Add the class using className property
-            inputFlag.id = "countryFlagIn";      // Set the ID
-            document.querySelector("#divFlagIn").appendChild(inputFlag); // append to DOM
-
-            // Output flag
-            const outputFlag = document.createElement("span");
-            outputFlag.className = "input-group-text";
-            outputFlag.id = "countryFlagOut";
-            document.querySelector("#divFlagOut").appendChild(outputFlag);
-        }
-    }
-
-    function removeFlagsSpan() {
-
-        const preExistingInputFlag = document.getElementById("countryFlagIn");
-        const preExistingOutputFlat = document.getElementById("countryFlagOut");
-
-        if (preExistingInputFlag) {
-            preExistingInputFlag.remove();
-        }
-
-        if (preExistingOutputFlat) {
-            preExistingOutputFlat.remove();
-        }
+    function ensureCurrencyIconSlots() {
+        [["divFlagIn", "countryFlagIn"], ["divFlagOut", "countryFlagOut"]].forEach(function ([parentId, slotId]) {
+            const parent = document.getElementById(parentId);
+            if (parent && !document.getElementById(slotId)) {
+                const slot = document.createElement("span");
+                slot.className = "input-group-text";
+                slot.id = slotId;
+                parent.appendChild(slot);
+            }
+        });
     }
 
     /**
