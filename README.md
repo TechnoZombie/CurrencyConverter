@@ -1,10 +1,12 @@
 # CurrencyConverter
-This project is a simple currency converter built using HTML, CSS, Bootstrap, jQuery, ExchangeRate-API, CoinAPI and CountryFlags API. It allows users to convert an entered amount from one currency to another.
+This project is a simple currency converter built using HTML, CSS, jQuery, ExchangeRate-API, CoinAPI and CountryFlags API. It lets people convert an amount from one currency to another using a responsive dark interface.
 
 **Features**
+- Responsive dark interface designed to make everyday conversions easy to understand.
+- Clear "From" and "To" fields, with the exchange rate and recent conversions shown alongside.
 - Dynamically loads currency options from currencyOptions.js.
 - Supports conversion between various currencies via ExchangeRate-API.
-- Supports conversion between various Crypto currencias via CoinAPI.
+- Supports conversion between various Crypto currencies via CoinAPI.
 - Displays the conversion rate and converted amount in real-time.
 - Includes reset functionality to clear entered values and reset the converter.
 - Shows historical results.
@@ -40,8 +42,7 @@ The project consists of the following files:
 **Technologies Used**
 - JavaScript
 - HTML
-- CSS
-- Bootstrap (v4.3.1)
+- CSS (responsive, custom dark theme)
 - jQuery (v3.6.4)
 - ExchangeRate-API
 - CoinAPI
