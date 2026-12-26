@@ -11,8 +11,8 @@
     --border: #303949;
     --text: #f3f5f8;
     --muted: #9aa5b5;
-    --accent: #a7f3c1;
-    --accent-strong: #75dfa0;
+    --accent: #ff9a52;
+    --accent-strong: #ff7a32;
 }
 
 * {
@@ -26,7 +26,7 @@ body {
     padding: 28px 20px 36px;
     color: var(--text);
     background:
-        radial-gradient(ellipse at 50% 0, rgba(89, 131, 117, .15), transparent 42rem),
+        radial-gradient(ellipse at 50% 0, rgba(173, 83, 39, .14), transparent 42rem),
         var(--page);
 }
 
@@ -76,10 +76,10 @@ select {
     width: 30px;
     height: 30px;
     place-items: center;
-    border: 1px solid rgba(167, 243, 193, .25);
+    border: 1px solid rgba(255, 154, 82, .25);
     border-radius: 10px;
     color: var(--accent);
-    background: rgba(167, 243, 193, .09);
+    background: rgba(255, 154, 82, .09);
     font-size: 19px;
 }
 
@@ -90,10 +90,10 @@ select {
 .live-badge {
     gap: 7px;
     padding: 7px 10px;
-    border: 1px solid rgba(167, 243, 193, .14);
+    border: 1px solid rgba(255, 154, 82, .16);
     border-radius: 99px;
-    color: #c4cfcc;
-    background: rgba(167, 243, 193, .05);
+    color: #d3c4bb;
+    background: rgba(255, 154, 82, .05);
     font-size: 11px;
     white-space: nowrap;
 }
@@ -103,7 +103,7 @@ select {
     height: 6px;
     border-radius: 50%;
     background: var(--accent-strong);
-    box-shadow: 0 0 10px rgba(117, 223, 160, .65);
+    box-shadow: 0 0 10px rgba(255, 122, 50, .6);
 }
 
 .intro {
@@ -187,7 +187,7 @@ h1 {
     border: 1px solid var(--border);
     border-radius: 12px;
     color: var(--accent);
-    background: rgba(167, 243, 193, .06);
+    background: rgba(255, 154, 82, .06);
     font-size: 21px;
 }
 
@@ -266,7 +266,7 @@ h1 {
 
 .switch input:checked + .slider {
     border-color: var(--accent-strong);
-    background: #379461;
+    background: #a9481f;
 }
 
 .switch input:checked + .slider::before {
@@ -303,8 +303,8 @@ h1 {
 }
 
 .money-field:focus-within {
-    border-color: rgba(167, 243, 193, .7);
-    box-shadow: 0 0 0 3px rgba(167, 243, 193, .08);
+    border-color: rgba(255, 154, 82, .72);
+    box-shadow: 0 0 0 3px rgba(255, 154, 82, .09);
 }
 
 .money-field > input {
@@ -421,8 +421,8 @@ h1 {
 }
 
 .result-field {
-    border-color: rgba(117, 223, 160, .36);
-    background: rgba(39, 72, 57, .15);
+    border-color: rgba(255, 122, 50, .38);
+    background: rgba(91, 48, 29, .16);
 }
 
 .result-field > input {
@@ -502,9 +502,9 @@ h1 {
     margin-top: 19px;
     border: 0;
     border-radius: 13px;
-    color: #10251a;
-    background: linear-gradient(110deg, #aaf2c1, #82e3a8);
-    box-shadow: 0 7px 20px rgba(112, 219, 152, .14);
+    color: #2a170d;
+    background: linear-gradient(110deg, #ffb36f, #ff8b45);
+    box-shadow: 0 7px 20px rgba(255, 128, 57, .16);
     font-size: 14px;
     font-weight: 800;
     cursor: pointer;
