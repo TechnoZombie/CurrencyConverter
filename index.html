@@ -3,113 +3,148 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currency Converter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131b">
+    <meta name="description" content="A simple currency converter for everyday money decisions.">
+    <title>TZ's CurrencyConverter</title>
     <link rel="icon" href="resources/FlatPixel.ico">
-    <!-- Bootstrap CSS -->
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
-    <!-- jQuery -->
+    <link rel="stylesheet" href="currencyConverter.css">
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-    <!-- Bootstrap JS -->
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
-
-    <link rel="stylesheet" type="text/css" href="currencyConverter.css">
 </head>
+
 <body>
-<form>
-    <div class="switch-container">
-        <span class="label-fiat">Fiat</span>
-        <label class="switch">
-            <input type="checkbox" id="currencySwitch">
-            <span class="slider"></span>
-        </label>
-        <span class="label-crypto">Crypto</span>
-    </div>
+<main class="app-shell">
+    <header class="site-header">
+        <a class="brand" href="./" aria-label="Currency Converter home">
+            <span class="brand-mark" aria-hidden="true">↗</span>
+            <span>currency<span class="brand-light">converter</span></span>
+        </a>
+        <span class="live-badge"><span class="status-dot"></span> TechnoZombie</span>
+    </header>
 
-    <div class="switch-container">
-        <span class="label-fiat">Code</span>
-        <label class="switch">
-            <input type="checkbox" id="countriesSwitch">
-            <span class="slider"></span>
-        </label>
-        <span class="label-crypto">Country</span>
-    </div>
+    <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">MONEY AND CRYPTO VALUE, MADE SIMPLE</p>
+    </section>
 
-
-    <label for="amount" class="amount-label">Convert</label>
-    <div class="input-group">
-        <input type="text" id="amount" class="form-control" placeholder="Enter amount" aria-label="Amount to Convert"
-               aria-describedby="basic-addon2">
-        <div class="input-group-append">
-            <div class="input-group-append" id="divFlagIn">
-                <!-- Currency flags will only be shown if fiat currency is selected  -->
+    <section class="converter-card" aria-label="Currency converter">
+        <div class="card-topline">
+            <div>
+                <h2>Convert money</h2>
+                <p>Choose an amount and the currencies.</p>
             </div>
-            <select class="custom-select dynamic-select" id="inputCurrency">
-                <!-- Options are being dynamically loaded from currencyOptions.js  -->
-            </select>
-
+            <span class="card-icon" aria-hidden="true">⇄</span>
         </div>
 
-    </div>
-    <br>
-
-    <label for="result" class="result-label">Result</label>
-    <div class="input-group">
-        <input type="text" id="result" class="form-control" readonly>
-        <div class="input-group-append">
-            <div class="input-group-append" id="divFlagOut">
-                <!-- Currency flags will only be shown if fiat currency is selected  -->
+        <div class="mode-controls" aria-label="Conversion options">
+            <div class="mode-control">
+                <span class="mode-label" id="currencyModeLabel">Currency type</span>
+                <div class="mode-toggle">
+                    <span class="toggle-option">Fiat</span>
+                    <label class="switch" aria-label="Switch between fiat and crypto">
+                        <input type="checkbox" id="currencySwitch" aria-labelledby="currencyModeLabel">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-option">Crypto</span>
+                </div>
             </div>
-            <select class="custom-select dynamic-select" id="outputCurrency">
-                <!-- Options are being dynamically loaded from currencyOptions.js  -->
-            </select>
-
+            <div class="mode-control">
+                <span class="mode-label" id="displayModeLabel">Show currencies as</span>
+                <div class="mode-toggle">
+                    <span class="toggle-option">Code</span>
+                    <label class="switch" aria-label="Switch between currency codes and country names">
+                        <input type="checkbox" id="countriesSwitch" aria-labelledby="displayModeLabel">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-option">Country</span>
+                </div>
+            </div>
         </div>
-    </div>
-    <br>
 
-    <label for="rate" class="rate-label">Conversion Rate</label>
-    <div class="input-group">
-        <input type="text" id="rate" class="form-control" readonly>
-        <div class="input-group-append">
-            <span class="input-group-text" id="rateCurrency"></span>
+        <div class="field-block">
+            <label for="amount" class="field-label">From</label>
+            <div class="money-field">
+                <input type="number" inputmode="decimal" step="any" id="amount" placeholder="0.00"
+                       aria-label="Amount to convert">
+                <div class="currency-picker">
+                    <div class="flag-slot" id="divFlagIn"></div>
+                    <select class="dynamic-select" id="inputCurrency" aria-label="Currency you send">
+                        <!-- Options are loaded from currencyOptions.js -->
+                    </select>
+                </div>
+            </div>
         </div>
-    </div>
-    <br>
-    <button type="button" id="buttonConvert">Convert</button>
-    <div class="resetButtons-group">
-        <button type="button" id="reverseButton">Reverse</button>
-        <button type="button" id="buttonResetAmount">Reset Amount</button>
-        <button type="reset" id="buttonResetAll">Reset All</button>
 
-    </div>
+        <div class="swap-row">
+            <span class="swap-line"></span>
+            <button type="button" id="reverseButton" class="swap-button" aria-label="Swap currencies"
+                    title="Swap currencies">↕
+            </button>
+            <span class="swap-line"></span>
+        </div>
 
-    <label for="history" class="history-label">History</label>
-    <div class="result-history" id="history">
-    </div>
+        <div class="field-block">
+            <label for="result" class="field-label">To</label>
+            <div class="money-field result-field">
+                <input type="text" id="result" placeholder="0.00" readonly aria-label="Converted amount">
+                <div class="currency-picker">
+                    <div class="flag-slot" id="divFlagOut"></div>
+                    <select class="dynamic-select" id="outputCurrency" aria-label="Currency you receive">
+                        <!-- Options are loaded from currencyOptions.js -->
+                    </select>
+                </div>
+            </div>
+        </div>
 
-    <div class="footer">
-        CurrencyConverter v3.0
-        <br>
-        Powered by <a href="https://www.exchangerate-api.com/">ExchangeRate-API</a>, <a
-            href="https://www.coinapi.io/">CoinAPI</a> and <a href="https://flagsapi.com/">CountryFlags</a>
-        <br>
-        <span class="github-link">
-            <a href="https://github.com/TechnoZombie/CurrencyConverter" target="_blank" rel="noopener noreferrer">
-                <img src="resources/github-logo.png" alt="GitHub Logo" class="github-logo">
-                <span class="text">View project on GitHub</span>
-            </a>
-        </span>
-    </div>
-</form>
+        <div class="rate-panel">
+            <div class="rate-copy">
+                <span class="rate-title">Exchange rate</span>
+                <span class="rate-caption">The rate used for your conversion</span>
+            </div>
+            <div class="rate-value">
+                <input type="text" id="rate" placeholder="—" readonly aria-label="Exchange rate">
+                <span id="rateCurrency" aria-hidden="true"></span>
+            </div>
+        </div>
+
+        <button type="button" id="buttonConvert" class="convert-button">
+            Convert <span aria-hidden="true">→</span>
+        </button>
+
+        <div class="secondary-actions">
+            <button type="button" id="buttonResetAmount">Clear amount</button>
+            <button type="reset" id="buttonResetAll">Reset all</button>
+        </div>
+    </section>
+
+    <section class="history-card" aria-labelledby="history-heading">
+        <div class="history-heading">
+            <div>
+                <h2 id="history-heading">Recent conversions</h2>
+                <p>Your conversions stay here while you use this page.</p>
+            </div>
+            <span class="history-icon" aria-hidden="true">◷</span>
+        </div>
+        <div class="result-history" id="history" aria-live="polite"></div>
+    </section>
+
+    <footer class="site-footer">
+        <span>CurrencyConverter v3.1</span>
+        <span class="footer-divider" aria-hidden="true">·</span>
+        <span>Rates from <a href="https://www.exchangerate-api.com/">ExchangeRate-API</a> and
+            <a href="https://www.coinapi.io/">CoinAPI</a></span>
+        <a class="github-link" href="https://github.com/TechnoZombie/CurrencyConverter" target="_blank"
+           rel="noopener noreferrer">
+            <img src="resources/github-logo.png" alt="" class="github-logo">
+            <span>View on GitHub</span>
+        </a>
+    </footer>
+</main>
+
 <script src="currencyConverter.js"></script>
 <script src="cryptoExchangeCall.js"></script>
 <script src="currencyOptions.js"></script>
 <script src="currencyIcons.js"></script>
 <script src="countryFlags.js"></script>
 <script src="mappings.js"></script>
-
 </body>
-
 </html>
